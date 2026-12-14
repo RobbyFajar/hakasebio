@@ -134,9 +134,9 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               <div className="p3-login__body" aria-live="polite">
                 {phase === 'idle' ? (
                   <>
-                    <div className="p3-boot-line">Ready to connect<span className="p3-caret" /></div>
+                    <div className="p3-boot-line">Masuk kehalaman bio ?<span className="p3-caret" /></div>
                     <button className="p3-btn p3-start" onClick={start} autoFocus>
-                      PRESS START
+                      MASUK ▸
                     </button>
                   </>
                 ) : (

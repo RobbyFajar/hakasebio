@@ -30,9 +30,9 @@ const stats = [
 type Tab = 'about' | 'links' | 'support';
 
 const menu: { id: Tab; label: string; desc: string; kicker: string; title: string }[] = [
-  { id: 'about', label: 'ABOUT ME', desc: 'View Profile / Check Stats', kicker: 'PROFILE // 01', title: 'ABOUT ME' },
-  { id: 'links', label: 'LINKS', desc: 'Connect / Social Links', kicker: 'CONNECT // 02', title: 'SOCIAL LINKS' },
-  { id: 'support', label: 'SUPPORT', desc: 'Support the Creator', kicker: 'SUPPORT // 03', title: 'SUPPORT CREATOR' },
+  { id: 'about', label: 'Tentang Saya', desc: 'View Profile / Check Stats', kicker: 'PROFILE // 01', title: 'Tentang Saya' },
+  { id: 'links', label: 'Media Social', desc: 'Connect / Social Links', kicker: 'CONNECT // 02', title: 'Media Social' },
+  { id: 'support', label: 'Support Saya', desc: 'Support the Creator', kicker: 'SUPPORT // 03', title: 'Support Saya' },
 ];
 
 // Last two letters get the red accent, like "ABO|UT" in the P3R menu
