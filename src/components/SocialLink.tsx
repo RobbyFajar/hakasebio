@@ -7,122 +7,34 @@ interface SocialLinkProps {
   label: string;
   href: string;
   delay?: number;
+  accent?: string;
+  side?: string;
 }
 
-export default function SocialLink({ icon: Icon, label, href, delay = 0 }: SocialLinkProps) {
-  const linkRef = useRef<HTMLAnchorElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
+// Row styled like a P3R menu entry. Hover/focus styles live in index.css (.p3-row).
+export default function SocialLink({ icon: Icon, label, href, delay = 0, accent, side = '->' }: SocialLinkProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const link = linkRef.current;
-    if (!link) return;
-
-    // Entrance animation
-    animate(link, {
-      translateX: [-100, 0],
-      opacity: [0, 1],
-      duration: 800,
-      delay: delay,
-      ease: 'outExpo',
-    });
-
-    // Mouse enter animation
-    const handleMouseEnter = () => {
-      if (bgRef.current) {
-        animate(bgRef.current, {
-          width: '100%',
-          duration: 300,
-          ease: 'outExpo',
-        });
-      }
-      animate(link, {
-        scale: 1.02,
-        duration: 200,
-        ease: 'outExpo',
-      });
-    };
-
-    // Mouse leave animation
-    const handleMouseLeave = () => {
-      if (bgRef.current) {
-        animate(bgRef.current, {
-          width: '0%',
-          duration: 300,
-          ease: 'outExpo',
-        });
-      }
-      animate(link, {
-        scale: 1,
-        duration: 200,
-        ease: 'outExpo',
-      });
-    };
-
-    link.addEventListener('mouseenter', handleMouseEnter);
-    link.addEventListener('mouseleave', handleMouseLeave);
-
-    return () => {
-      link.removeEventListener('mouseenter', handleMouseEnter);
-      link.removeEventListener('mouseleave', handleMouseLeave);
-    };
+    if (!ref.current) return;
+    animate(ref.current, { translateX: [-60, 0], opacity: [0, 1], duration: 700, delay, ease: 'outExpo' });
   }, [delay]);
 
   return (
-    <a
-      ref={linkRef}
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="relative block overflow-hidden border border-zinc-800 hover:border-red-500 transition-colors duration-300"
-      style={{
-        background: 'rgba(0, 0, 0, 0.5)',
-        opacity: 0,
-      }}
-    >
-      {/* Animated background */}
-      <div
-        ref={bgRef}
-        className="absolute inset-0 w-0"
-        style={{
-          background: 'linear-gradient(90deg, rgba(239, 68, 68, 0.2), transparent)',
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative flex items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-4">
-          <Icon
-            className="w-6 h-6"
-            style={{
-              color: '#ef4444',
-              filter: 'drop-shadow(0 0 5px #ef4444)',
-            }}
-          />
-          <span
-            className="font-mono text-sm tracking-wider uppercase"
-            style={{ color: '#fff' }}
-          >
-            {label}
-          </span>
-        </div>
-
-        {/* Arrow indicator */}
-        <div
-          className="text-red-500 font-mono text-xs opacity-50 group-hover:opacity-100 transition-opacity"
-          style={{ textShadow: '0 0 5px #ef4444' }}
-        >
-          {'->'}
-        </div>
-      </div>
-
-      {/* Glitch line */}
-      <div
-        className="absolute bottom-0 left-0 h-px w-full"
-        style={{
-          background: 'linear-gradient(90deg, transparent, #ef4444, transparent)',
-          opacity: 0.5,
-        }}
-      />
-    </a>
+    <div ref={ref} style={{ opacity: 0 }}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="p3-row"
+        style={accent ? ({ '--accent': accent } as React.CSSProperties) : undefined}
+      >
+        <span className="p3-row__main">
+          <Icon className="p3-row__icon" aria-hidden="true" />
+          <span className="p3-row__label">{label}</span>
+        </span>
+        <span className="p3-row__side">{side}</span>
+      </a>
+    </div>
   );
 }
