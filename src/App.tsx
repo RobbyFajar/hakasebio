@@ -6,7 +6,7 @@ import P3Background from './components/P3Background';
 import SocialLink from './components/SocialLink';
 import Profile3D from './components/Profile3D';
 import DonationMenu from './components/DonationMenu';
-import MusicPlayer from './components/MusicPlayer';
+import MusicDock from './components/MusicDock';
 import cutinImg from './img/hakase-cutin.png';
 import faceImg from './img/hakase-face.png';
 
@@ -29,11 +29,10 @@ const stats = [
 
 type Tab = 'about' | 'links' | 'support';
 
-const menu: { id: Tab | 'music'; label: string; desc: string; kicker: string; title: string }[] = [
+const menu: { id: Tab; label: string; desc: string; kicker: string; title: string }[] = [
   { id: 'about', label: 'ABOUT ME', desc: 'View Profile / Check Stats', kicker: 'PROFILE // 01', title: 'ABOUT ME' },
   { id: 'links', label: 'LINKS', desc: 'Connect / Social Links', kicker: 'CONNECT // 02', title: 'SOCIAL LINKS' },
   { id: 'support', label: 'SUPPORT', desc: 'Support the Creator', kicker: 'SUPPORT // 03', title: 'SUPPORT CREATOR' },
-  { id: 'music', label: 'MUSIC', desc: 'Play my music', kicker: 'MUSIC // 04', title: 'MY MUSIC' },
 ];
 
 // Last two letters get the red accent, like "ABO|UT" in the P3R menu
@@ -50,7 +49,6 @@ function MenuLabel({ text }: { text: string }) {
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<Tab>('about');
-  const [musicOpen, setMusicOpen] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -76,14 +74,10 @@ export default function App() {
     }
   }, [tab, loading]);
 
-  if (loading) return <LoadingScreen onComplete={() => setLoading(false)} />;
-
   const current = menu.find(m => m.id === tab)!;
   const hint = menu.find(m => m.id === hover) ?? current;
 
-  const select = (id: Tab | 'music') => (id === 'music' ? setMusicOpen(true) : setTab(id));
-
-  // Arrow keys move focus through the menu (touch users just tap)
+    // Arrow keys move focus through the menu (touch users just tap)
   const onNavKey = (e: React.KeyboardEvent) => {
     const keys = ['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'];
     if (!keys.includes(e.key) || !navRef.current) return;
@@ -95,6 +89,10 @@ export default function App() {
   };
 
   return (
+    <>
+    {loading ? (
+      <LoadingScreen onComplete={() => setLoading(false)} />
+    ) : (
     <div className="relative min-h-screen" style={{ overflowX: 'clip' }}>
       <P3Background />
 
@@ -137,15 +135,13 @@ export default function App() {
               key={m.id}
               className={`p3-menu__item ${m.id === tab ? 'is-active' : ''}`}
               aria-current={m.id === tab ? 'page' : undefined}
-              aria-haspopup={m.id === 'music' ? 'dialog' : undefined}
-              onClick={() => select(m.id)}
+              onClick={() => setTab(m.id)}
               onMouseEnter={() => setHover(m.id)}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(m.id)}
               onBlur={() => setHover(null)}
             >
               <MenuLabel text={m.label} />
-              {m.id === 'music' && <span className="note" aria-hidden="true">♪</span>}
             </button>
           ))}
         </nav>
@@ -186,9 +182,6 @@ export default function App() {
                 <div className="p3-card">
                   <div className="p3-subhead">PROFILE</div>
                   <p className="p3-body">Digital creator / Streamer / Tech Enthusiast / Horror Fanatic</p>
-                  <div style={{ marginTop: 16 }}>
-                    <button className="p3-btn" onClick={() => setMusicOpen(true)}>♪ PLAY MY MUSIC</button>
-                  </div>
                 </div>
               </>
             )}
@@ -217,7 +210,9 @@ export default function App() {
         </section>
       </main>
 
-      {musicOpen && <MusicPlayer onClose={() => setMusicOpen(false)} />}
     </div>
+    )}
+    <MusicDock />
+    </>
   );
 }
